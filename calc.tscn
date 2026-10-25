@@ -1,0 +1,272 @@
+[gd_scene format=3 uid="uid://b52sfghtmdrgv"]
+
+[ext_resource type="Script" uid="uid://bo2hfjw3cpoqy" path="res://calc.gd" id="1_o8ei7"]
+[ext_resource type="FontFile" uid="uid://dvjjl7m5lwutk" path="res://7segment.ttf" id="2_gt78q"]
+[ext_resource type="FontFile" uid="uid://blcvqthbciole" path="res://RobotoMono-Bold.ttf" id="3_wk575"]
+[ext_resource type="StyleBox" uid="uid://bf5acyjh2lfgi" path="res://btn.tres" id="4_042e3"]
+[ext_resource type="StyleBox" uid="uid://d10n7ghjg7bed" path="res://btnpress.tres" id="5_bcpni"]
+[ext_resource type="StyleBox" uid="uid://ylti8u1c6hgf" path="res://btnhov.tres" id="6_xrw25"]
+[ext_resource type="StyleBox" uid="uid://dw0jpgwfn0djf" path="res://btnoff.tres" id="7_enbel"]
+[ext_resource type="Script" uid="uid://bbcpxv8l0a838" path="res://button.gd" id="7_xrw25"]
+[ext_resource type="Script" uid="uid://cvvcgq0y54v71" path="res://speedrun_toggle.gd" id="8_aa0x6"]
+[ext_resource type="Script" uid="uid://bfi8gss7ufyxn" path="res://reset.gd" id="9_rt57u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_enbel"]
+bg_color = Color(0.27848506, 0.28459734, 0.3030406, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qh01n"]
+bg_color = Color(0.65450984, 0.6618515, 0.6874895, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wr1q"]
+bg_color = Color(0.27556157, 0.28505445, 0.3072188, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6aueb"]
+bg_color = Color(0.38039216, 0.39215687, 0.41960785, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xn5ep"]
+bg_color = Color(0.827451, 0.8901961, 0.8901961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="FontVariation" id="FontVariation_xrw25"]
+base_font = ExtResource("2_gt78q")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbx5u"]
+bg_color = Color(0.19607843, 0.08627451, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Control" type="Control" unique_id=1317221550]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o8ei7")
+
+[node name="Shadow" type="Panel" parent="." unique_id=550789186]
+layout_mode = 1
+offset_left = 415.0
+offset_top = 97.0
+offset_right = 747.0
+offset_bottom = 569.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_enbel")
+
+[node name="Body" type="Panel" parent="." unique_id=1977260126]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = -236.0
+offset_right = 166.0
+offset_bottom = 236.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qh01n")
+
+[node name="ScreenShadow" type="Panel" parent="Body" unique_id=455566216]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -152.0
+offset_top = 54.0
+offset_right = 156.0
+offset_bottom = 164.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2wr1q")
+
+[node name="Screen" type="Panel" parent="Body" unique_id=1070938425]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -154.0
+offset_top = 52.0
+offset_right = 154.0
+offset_bottom = 162.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6aueb")
+
+[node name="LCD" type="Panel" parent="Body/Screen" unique_id=830063530]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -139.5
+offset_top = -39.5
+offset_right = 139.5
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xn5ep")
+
+[node name="Ghosts" type="Control" parent="Body/Screen/LCD" unique_id=847918876]
+anchors_preset = 0
+offset_left = -436.5
+offset_top = -155.5
+offset_right = -396.5
+offset_bottom = -115.5
+
+[node name="GhostME" type="Label" parent="Body/Screen/LCD/Ghosts" unique_id=666127147]
+layout_mode = 0
+offset_left = 445.5
+offset_top = 159.5
+offset_right = 485.5
+offset_bottom = 230.5
+theme_override_colors/font_color = Color(0.70980394, 0.80784315, 0.80784315, 1)
+theme_override_fonts/font = ExtResource("3_wk575")
+theme_override_font_sizes/font_size = 25
+text = "M
+E"
+
+[node name="GhostNumber" type="Label" parent="Body/Screen/LCD/Ghosts" unique_id=2078783231]
+layout_mode = 0
+offset_left = 437.5
+offset_top = 165.5
+offset_right = 716.0
+offset_bottom = 237.5
+theme_override_colors/font_color = Color(0.70881546, 0.8070401, 0.80731875, 1)
+theme_override_fonts/font = ExtResource("2_gt78q")
+theme_override_font_sizes/font_size = 63
+text = "-88888888"
+
+[node name="NumberDisp" type="Label" parent="Body/Screen/LCD" unique_id=475347963]
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = 10.0
+offset_right = 279.5
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.15092334, 0.21148357, 0.21185124, 1)
+theme_override_fonts/font = SubResource("FontVariation_xrw25")
+theme_override_font_sizes/font_size = 63
+text = "-88888888"
+
+[node name="ME" type="Label" parent="Body/Screen/LCD" unique_id=1839728686]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 4.0
+offset_right = 49.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0.14901961, 0.21176471, 0.21176471, 1)
+theme_override_fonts/font = ExtResource("3_wk575")
+theme_override_font_sizes/font_size = 25
+text = "M
+E"
+
+[node name="Label" type="Label" parent="Body" unique_id=332643467]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 14.0
+offset_right = 181.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.25565878, 0.25565878, 0.25565878, 1)
+theme_override_fonts/font = ExtResource("3_wk575")
+theme_override_font_sizes/font_size = 18
+text = "consciously.win"
+
+[node name="Solar" type="Panel" parent="Body" unique_id=359001783]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 12.0
+offset_right = 314.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbx5u")
+
+[node name="MotherButton" type="Button" parent="." unique_id=323613830]
+layout_mode = 0
+offset_left = -107.0
+offset_top = 24.0
+offset_right = -61.0
+offset_bottom = 70.0
+theme_override_fonts/font = ExtResource("3_wk575")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("4_042e3")
+theme_override_styles/pressed = ExtResource("5_bcpni")
+theme_override_styles/hover = ExtResource("6_xrw25")
+theme_override_styles/disabled = ExtResource("7_enbel")
+script = ExtResource("7_xrw25")
+
+[node name="SpeedMan" type="Button" parent="." unique_id=137076672]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 253.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(0.8784314, 0.84313726, 0.7294118, 1)
+theme_override_colors/font_pressed_color = Color(0.8784314, 0.84313726, 0.7294118, 1)
+theme_override_colors/font_hover_color = Color(0.9433451, 0.92596596, 0.8692492, 1)
+theme_override_fonts/font = ExtResource("3_wk575")
+theme_override_font_sizes/font_size = 20
+text = "Speedrunning: OFF"
+flat = true
+alignment = 0
+script = ExtResource("8_aa0x6")
+
+[node name="Reset" type="Button" parent="." unique_id=1071619886]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -41.0
+offset_right = 61.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.8784314, 0.84313726, 0.7294118, 1)
+theme_override_colors/font_pressed_color = Color(0.8784314, 0.84313726, 0.7294118, 1)
+theme_override_colors/font_hover_color = Color(0.9433451, 0.92596596, 0.8692492, 1)
+theme_override_fonts/font = ExtResource("3_wk575")
+theme_override_font_sizes/font_size = 20
+text = "Reset"
+flat = true
+script = ExtResource("9_rt57u")
+
+[node name="SpeedrunTimer" type="Label" parent="." unique_id=1087222287]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -733.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 56.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.87823856, 0.84397495, 0.72985584, 1)
+theme_override_fonts/font = ExtResource("2_gt78q")
+theme_override_font_sizes/font_size = 43
+text = "00:00:0000"
+horizontal_alignment = 2
+
+[connection signal="button_down" from="MotherButton" to="MotherButton" method="_on_button_down"]
+[connection signal="button_down" from="MotherButton" to="SpeedMan" method="_on_mother_button_button_down"]
+[connection signal="pressed" from="SpeedMan" to="SpeedMan" method="_on_pressed"]
+[connection signal="pressed" from="Reset" to="Reset" method="_on_pressed"]
